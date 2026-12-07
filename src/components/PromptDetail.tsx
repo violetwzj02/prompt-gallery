@@ -225,14 +225,12 @@ export function PromptDetail({
             <span className="crumb-current">{item.title}</span>
           </nav>
 
-          <div className="detail-kicker">
+          <div className="detail-meta">
             {item.collection && item.collectionIndex && item.collectionTotal ? (
               <span>
                 {item.collection} · {item.collectionIndex}/{item.collectionTotal}
               </span>
-            ) : (
-              <span>{item.category}</span>
-            )}
+            ) : null}
             {indexInList >= 0 && (
               <span className="detail-index">
                 筛选结果 {indexInList + 1} / {items.length}

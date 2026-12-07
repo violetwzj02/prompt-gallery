@@ -228,9 +228,11 @@
   letter-spacing: 0;
 }
 
-.admin-search input:focus {
+.admin-search input:focus,
+.admin-search input:focus-visible {
   border-color: color-mix(in srgb, var(--focus) 55%, transparent);
   background: var(--fill-hover);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 28%, transparent);
 }
 
 .admin-table-wrap {
@@ -482,8 +484,10 @@
   color: var(--text);
 }
 
-.admin-dialog__note textarea:focus {
+.admin-dialog__note textarea:focus,
+.admin-dialog__note textarea:focus-visible {
   border-color: color-mix(in srgb, var(--focus) 55%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 28%, transparent);
 }
 
 @media (max-width: 980px) {
@@ -590,7 +594,9 @@
 
 .admin-nav__item:focus-visible,
 .admin-tab:focus-visible,
-.admin-login__card input:focus-visible {
+.admin-login__card input:focus-visible,
+.admin-search input:focus-visible,
+.admin-dialog__note textarea:focus-visible {
   outline: 2px solid color-mix(in srgb, var(--focus) 70%, transparent);
   outline-offset: 2px;
 }

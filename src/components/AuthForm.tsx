@@ -47,7 +47,11 @@ export function AuthForm({ auth, className = 'auth-panel', title = '账号' }: P
         邮箱
         <input
           type="email"
+          name="email"
           autoComplete="email"
+          inputMode="email"
+          spellCheck={false}
+          placeholder="name@example.com…"
           value={email}
           onChange={(e) => {
             setEmail(e.target.value)
@@ -62,7 +66,9 @@ export function AuthForm({ auth, className = 'auth-panel', title = '账号' }: P
         密码
         <input
           type="password"
+          name="password"
           autoComplete="current-password"
+          placeholder="至少 6 个字符…"
           value={password}
           onChange={(e) => {
             setPassword(e.target.value)
@@ -74,8 +80,16 @@ export function AuthForm({ auth, className = 'auth-panel', title = '账号' }: P
           required
         />
       </label>
-      {(formError || error) && <p className="auth-msg auth-msg--error">{formError || error}</p>}
-      {message && <p className="auth-msg">{message}</p>}
+      {(formError || error) && (
+        <p className="auth-msg auth-msg--error" role="alert">
+          {formError || error}
+        </p>
+      )}
+      {message && (
+        <p className="auth-msg" aria-live="polite">
+          {message}
+        </p>
+      )}
       <div className="auth-actions">
         <button type="submit" className="btn btn-primary" disabled={!configured || busy}>
           登录
